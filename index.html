@@ -1,80 +1,1085 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NOIR AI — مساعد الذكاء الاصطناعي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"IBM Plex Sans Arabic"', 'Inter', 'sans-serif'],
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>sask. | ساسك</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        sask: {
+                            bg: '#0c0c0e',
+                            card: '#16161b',
+                            card2: '#1c1c22',
+                            border: '#27272f',
+                            lime: '#d8ff3e',
+                            gold: '#f5b942',
+                            pink: '#f472b6',
+                            purple: '#c084fc',
+                        }
+                    }
+                }
+            }
         }
-      }
-    }
-  </script>
-  <style>
-    :root {
-      --bg-main: #0A0A0B;
-      --bg-card: #121215;
-      --bg-elevated: #18181C;
-      --accent: #D4AF37;
-      --accent-soft: rgba(212, 175, 55, 0.14);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-primary: #F4F4F6;
-      --text-secondary: #9CA3AF;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      font-family: "IBM Plex Sans Arabic", sans-serif;
-      margin: 0;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
-
-    .accent-text { color: var(--accent); }
-    .accent-bg { background-color: var(--accent); color: #0A0A0B; }
-    .accent-border { border-color: var(--accent); }
-
-    .typing-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background-color: var(--accent);
-      animation: pulseDot 1.2s infinite ease-in-out;
-    }
-    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes pulseDot {
-      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
-      40% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+    </script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #050507;
+            color: #f4f4f5;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glow-gold {
+            box-shadow: 0 0 22px rgba(245, 185, 66, 0.14), inset 0 0 0 1px rgba(245, 185, 66, 0.42);
+        }
+        .glow-lime {
+            box-shadow: 0 0 18px rgba(216, 255, 62, 0.28);
+        }
+        .glow-lime-card {
+            box-shadow: 0 0 20px rgba(216, 255, 62, 0.08), inset 0 0 0 1px rgba(216, 255, 62, 0.22);
+        }
+        .glow-dot-gold {
+            box-shadow: 0 0 12px 3px rgba(245, 185, 66, 0.65);
+        }
+        .ring-pink-purple {
+            background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+        }
+        .glass-bottom-nav {
+            background: rgba(24, 24, 29, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        }
+        .glass-header {
+            background: rgba(12, 12, 14, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.28s ease-out forwards;
+        }
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.18); opacity: 1; }
+        }
+        .pulse-dot {
+            animation: pulseSoft 2s infinite ease-in-out;
+        }
+        .profile-glow-bg {
+            background: radial-gradient(circle at 75% 0%, rgba(168, 85, 130, 0.24) 0%, rgba(88, 38, 72, 0.14) 32%, rgba(12, 12, 14, 0) 68%);
+        }
+        .plus-preview-active {
+            background: radial-gradient(circle at 50% 0%, rgba(216, 255, 62, 0.18) 0%, rgba(168, 85, 247, 0.16) 35%, rgba(12, 12, 14, 0) 70%);
+        }
+        .auth-gate-bg {
+            background:
+                radial-gradient(circle at 20% 15%, rgba(212, 245, 60, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 80% 25%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(88, 101, 242, 0.10) 0%, transparent 40%),
+                #0a0a0c;
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex justify-center">
 
-  <!-- الشريط العلوي -->
-  <header class="flex items-center justify-
+    <!-- FULL-SCREEN AUTHENTICATION / VERIFICATION GATE -->
+    <div id="authGate" class="fixed inset-0 z-[100] flex justify-center bg-[#050507] transition-opacity duration-300">
+        <div class="w-full max-w-[430px] min-h-screen auth-gate-bg px-6 py-10 flex flex-col justify-between relative overflow-hidden border-x border-white/[0.04]">
+            <div class="flex items-center justify-center pt-2">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-bold text-zinc-300">
+                    <svg class="w-3.5 h-3.5 text-[#d4f53c]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <span>التحقق يحمي المجتمع من البوتات والحسابات الوهمية</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center my-auto py-8">
+                <div class="w-20 h-20 rounded-3xl bg-[#16161b] border border-white/10 flex items-center justify-center shadow-[0_0_32px_rgba(212,245,60,0.12)] mb-5">
+                    <svg class="w-12 h-12" viewBox="0 0 36 36" fill="none">
+                        <defs>
+                            <linearGradient id="authMascotGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f472b6"/>
+                                <stop offset="1" stop-color="#c084fc"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="18" cy="14" r="6" fill="url(#authMascotGrad)"/>
+                        <rect x="12" y="12.5" width="12" height="3.2" rx="1.6" fill="#0c0c0e"/>
+                        <circle cx="15.5" cy="14.1" r="1.1" fill="#fff"/>
+                        <circle cx="20.5" cy="14.1" r="1.1" fill="#fff"/>
+                        <path d="M10 27c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="url(#authMascotGrad)"/>
+                        <rect x="17" y="5" width="2" height="4" rx="1" fill="#f472b6"/>
+                        <circle cx="18" cy="4.5" r="1.8" fill="#f472b6"/>
+                    </svg>
+                </div>
+
+                <div class="flex items-baseline gap-1 select-none" dir="ltr">
+                    <span class="text-[42px] font-black tracking-tight text-white leading-none" style="font-family: 'Cairo', sans-serif;">sask</span>
+                    <span class="w-3 h-3 rounded-full bg-[#d4f53c] inline-block shadow-[0_0_12px_#d4f53c]"></span>
+                </div>
+
+                <p class="text-sm text-zinc-400 font-medium mt-3 text-center leading-relaxed max-w-[290px]">
+                    سجّل دخولك عشان تبدأ — بدون حسابات وهمية
+                </p>
+
+                <div class="w-full space-y-3 mt-9">
+                    <button onclick="startAuth('apple')" class="w-full h-[54px] rounded-2xl bg-white text-[#0a0a0c] font-extrabold text-sm flex items-center justify-center gap-3 hover:bg-zinc-100 active:scale-[0.98] transition shadow-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                        </svg>
+                        <span>المتابعة عبر Apple</span>
+                    </button>
+
+                    <button onclick="startAuth('google')" class="w-full h-[54px] rounded-2xl bg-[#16161b] border border-white/15 text-white font-bold text-sm flex items-center justify-center gap-3 hover:bg-[#1e1e26] active:scale-[0.98] transition">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                        <span>المتابعة عبر Google</span>
+                    </button>
+
+                    <button onclick="startAuth('discord')" class="w-full h-[54px] rounded-2xl bg-[#5865F2] text-white font-bold text-sm flex items-center justify-center gap-3 hover:bg-[#4c59de] active:scale-[0.98] transition shadow-[0_6px_20px_rgba(88,101,242,0.3)]">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        <span>المتابعة عبر Discord</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-zinc-500 text-center leading-relaxed pb-2">
+                بالمتابعة أنت توافق على <span class="text-zinc-300 underline underline-offset-4">شروط الاستخدام</span> و<span class="text-zinc-300 underline underline-offset-4">سياسة الخصوصية</span> في ساسك.
+            </p>
+        </div>
+    </div>
+
+    <!-- Verification Loading Modal -->
+    <div id="authLoadingModal" class="fixed inset-0 z-[110] bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-6">
+        <div class="w-full max-w-[330px] bg-[#16161b] border border-white/10 rounded-3xl p-6 flex flex-col items-center text-center animate-fade-up shadow-2xl">
+            <div class="w-12 h-12 rounded-full border-[3px] border-white/10 border-t-[#d4f53c] animate-spin mb-4"></div>
+            <h3 class="text-sm font-black text-white">جاري التحقق الأمني</h3>
+            <p id="authLoadingText" class="text-xs text-zinc-400 mt-1.5 leading-relaxed">جاري التحقق من حسابك...</p>
+        </div>
+    </div>
+
+    <!-- Mobile App Shell -->
+    <div id="app" class="w-full max-w-[430px] min-h-screen bg-[#0c0c0e] relative pb-28 shadow-2xl border-x border-white/[0.04]">
+
+        <!-- 1. Top Header Bar -->
+        <header class="sticky top-0 z-30 glass-header px-4 h-14 flex items-center justify-between">
+            <button onclick="switchMainView('profile')" class="w-9 h-9 rounded-full bg-[#1a1a21] border border-white/10 flex items-center justify-center relative active:scale-95 transition">
+                <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+                    <defs>
+                        <linearGradient id="mascotGrad1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#f472b6"/>
+                            <stop offset="1" stop-color="#c084fc"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="18" cy="14" r="6" fill="url(#mascotGrad1)"/>
+                    <rect x="12" y="12.5" width="12" height="3.2" rx="1.6" fill="#0c0c0e"/>
+                    <circle cx="15.5" cy="14.1" r="1.1" fill="#fff"/>
+                    <circle cx="20.5" cy="14.1" r="1.1" fill="#fff"/>
+                    <path d="M10 27c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="url(#mascotGrad1)"/>
+                    <rect x="17" y="5" width="2" height="4" rx="1" fill="#f472b6"/>
+                    <circle cx="18" cy="4.5" r="1.8" fill="#f472b6"/>
+                </svg>
+            </button>
+
+            <button onclick="switchMainView('home'); window.scrollTo({top: 0, behavior: 'smooth'})" class="flex items-baseline gap-0.5 select-none" dir="ltr">
+                <span class="text-[24px] font-black tracking-tight text-white leading-none" style="font-family: 'Cairo', sans-serif;">sask</span>
+                <span class="w-2 h-2 rounded-full bg-[#d8ff3e] inline-block ml-0.5 shadow-[0_0_8px_#d8ff3e]"></span>
+            </button>
+
+            <div class="flex items-center gap-3.5" dir="ltr">
+                <button onclick="showToast('لديك 8 إشعارات جديدة')" class="relative text-zinc-200 hover:text-white active:scale-95 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span class="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#f4b3e4] text-[#0c0c0e] text-[10px] font-extrabold flex items-center justify-center border-2 border-[#0c0c0e]">8</span>
+                </button>
+
+                <button onclick="showToast('لديك 6 رسائل غير مقروءة')" class="relative text-zinc-200 hover:text-white active:scale-95 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <span class="absolute -top-1.5 -left-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#f4b3e4] text-[#0c0c0e] text-[10px] font-extrabold flex items-center justify-center border-2 border-[#0c0c0e]">6</span>
+                </button>
+
+                <button onclick="showToast('البحث السريع في ساسك')" class="text-zinc-200 hover:text-white active:scale-95 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- HOME VIEW CONTAINER -->
+        <div id="homeView">
+        <section class="pt-3 pb-2 px-4 overflow-x-auto no-scrollbar flex items-start gap-3.5">
+            <button onclick="openStoryModal('قصتك', 'أضف لحظتك الآن وشاركها مع متابعيك', '#f472b6')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                <div class="relative w-[68px] h-[68px] rounded-full p-[2.5px] bg-zinc-700/80 group-active:scale-95 transition">
+                    <div class="w-full h-full rounded-full bg-[#1a1a21] flex items-center justify-center border-2 border-[#0c0c0e] overflow-hidden">
+                        <svg class="w-11 h-11 mt-1" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="14" r="6.5" fill="url(#mascotGrad1)"/>
+                            <rect x="11.5" y="12.2" width="13" height="3.6" rx="1.8" fill="#0c0c0e"/>
+                            <circle cx="15.3" cy="14" r="1.2" fill="#fff"/>
+                            <circle cx="20.7" cy="14" r="1.2" fill="#fff"/>
+                            <path d="M9 28c0-4.8 4-7.5 9-7.5s9 2.7 9 7.5" fill="url(#mascotGrad1)"/>
+                            <rect x="17" y="4.5" width="2" height="4" rx="1" fill="#f472b6"/>
+                            <circle cx="18" cy="4" r="2" fill="#f472b6"/>
+                        </svg>
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#f495d1] text-[#0c0c0e] font-bold text-sm flex items-center justify-center border-2 border-[#0c0c0e] leading-none">+</span>
+                </div>
+                <span class="text-xs font-medium text-zinc-300">قصتك</span>
+            </button>
+
+            <button onclick="openStoryModal('@1', 'أجواء المساء اليوم خيالية ✨', '#ec4899')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                <div class="w-[68px] h-[68px] rounded-full p-[2.5px] ring-pink-purple shadow-[0_0_14px_rgba(244,114,182,0.45)] group-active:scale-95 transition">
+                    <div class="w-full h-full rounded-full bg-[#0c0c0e] p-[2px]">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=180&q=80" onerror="this.src='https://placehold.co/150x150/1f1224/f472b6?text=1'" alt="1" class="w-full h-full rounded-full object-cover">
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-white">1</span>
+            </button>
+
+            <button onclick="openStoryModal('@mm', 'طلعة برّية وصيد اليوم 🦅', '#a1a1aa')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                <div class="w-[68px] h-[68px] rounded-full p-[2px] bg-zinc-400/70 group-active:scale-95 transition">
+                    <div class="w-full h-full rounded-full bg-[#0c0c0e] p-[2px]">
+                        <img src="https://images.unsplash.com/photo-1542385151-efd9000785a0?auto=format&fit=crop&w=180&q=80" onerror="this.src='https://placehold.co/150x150/1c1c22/ffffff?text=mm'" alt="mm" class="w-full h-full rounded-full object-cover grayscale contrast-125">
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-white">mm</span>
+            </button>
+
+            <div class="flex items-center justify-center shrink-0 h-[68px] px-0.5">
+                <div class="w-6 py-2 rounded-full bg-[#18181f] border border-white/10 flex items-center justify-center">
+                    <span class="text-[10px] font-bold text-zinc-400" style="writing-mode: vertical-rl; text-orientation: mixed;">اكتشف</span>
+                </div>
+            </div>
+
+            <button onclick="openStoryModal('@4Eight', 'ستايل كلاسيك داكن 🖤', '#c084fc')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                <div class="relative w-[68px] h-[68px] rounded-full p-[2px] ring-pink-purple group-active:scale-95 transition">
+                    <div class="w-full h-full rounded-full bg-[#0c0c0e] p-[2px]">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=180&q=80" onerror="this.src='https://placehold.co/150x150/1c1c22/c084fc?text=4E'" alt="4Eight" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#1e1e26] text-white font-bold text-xs flex items-center justify-center border-2 border-[#0c0c0e] leading-none">+</span>
+                </div>
+                <span class="text-xs font-medium text-zinc-200">4Eight</span>
+            </button>
+
+            <button onclick="openStoryModal('@TFN', 'رسمة أنمي جديدة 🖤', '#f472b6')" class="flex flex-col items-center gap-1.5 shrink-0 group">
+                <div class="w-[68px] h-[68px] rounded-full p-[2px] ring-pink-purple group-active:scale-95 transition">
+                    <div class="w-full h-full rounded-full bg-[#0c0c0e] p-[2px]">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=180&q=80" onerror="this.src='https://placehold.co/150x150/1c1c22/f472b6?text=TFN'" alt="TFN" class="w-full h-full rounded-full object-cover grayscale">
+                    </div>
+                </div>
+                <span class="text-xs font-medium text-zinc-200">TFN</span>
+            </button>
+        </section>
+
+        <section class="px-4 mt-3">
+            <div class="bg-[#16161b] rounded-2xl p-3.5 glow-gold flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-[#101015] border border-amber-500/20 flex items-center justify-center shrink-0">
+                        <span class="w-3.5 h-3.5 rounded-full bg-[#f5b942] glow-dot-gold pulse-dot"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-[15px] font-bold text-white leading-tight">لحظة ساسك</h2>
+                            <span class="px-2 py-0.5 rounded-full bg-[#f5b942]/15 text-[#f5b942] text-[10px] font-bold border border-[#f5b942]/25">متأخر</span>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-0.5">لحظة ساسك بدت</p>
+                    </div>
+                </div>
+
+                <button onclick="showToast('تم فتح لحظة ساسك! التقط لحظتك الآن')" class="px-3.5 py-1.5 rounded-full bg-[#1e1b13] border border-[#f5b942]/60 text-[#f5b942] text-xs font-bold flex items-center gap-1 hover:bg-[#f5b942]/10 active:scale-95 transition shrink-0">
+                    <span>متأخر</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="newYearCard" class="px-4 mt-3 transition-all duration-300 overflow-hidden">
+            <div class="bg-[#16161b] border border-white/[0.06] rounded-2xl p-4 relative">
+                <button onclick="dismissNewYearCard()" class="absolute top-3 left-3 w-7 h-7 rounded-full flex items-center justify-center text-zinc-500 hover:text-white hover:bg-white/5 transition" title="إغلاق">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+
+                <div class="flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-[#34232d] border border-[#f472b6]/20 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-6 h-6 text-[#f4a6cf]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 pl-6">
+                        <h3 class="text-[15px] font-bold text-white">بطاقات السنة الجديدة</h3>
+                        <p class="text-xs text-zinc-400 mt-1 leading-relaxed">أرسل بطاقة سنة جديدة لأحد تحبه، وتنفتح له ليلة راس السنة</p>
+                        <button onclick="showToast('بطاقات السنة الجديدة قريباً')" class="mt-3 px-5 py-2 rounded-full bg-white text-[#0c0c0e] text-xs font-extrabold hover:bg-zinc-200 active:scale-95 transition shadow-sm">
+                            أرسل بطاقة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="px-4 mt-4 border-b border-white/[0.06] flex items-center justify-between">
+            <button onclick="switchTab('forYou')" id="tab-forYou" class="feed-tab pb-2.5 px-2 flex items-center gap-1.5 text-sm font-bold text-white relative transition">
+                <span class="w-6 h-6 rounded-lg bg-[#d8ff3e] text-[#0c0c0e] flex items-center justify-center shadow-[0_0_12px_rgba(216,255,62,0.5)]">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 16.8l-6.3 4.6L8 14l-6-4.6h7.6z"/>
+                    </svg>
+                </span>
+                <span>لك</span>
+                <span class="tab-indicator absolute bottom-0 right-2 left-2 h-[3px] rounded-full bg-[#d8ff3e] shadow-[0_0_8px_#d8ff3e]"></span>
+            </button>
+
+            <button onclick="switchTab('following')" id="tab-following" class="feed-tab pb-2.5 px-2 flex items-center gap-1.5 text-sm font-bold text-zinc-400 hover:text-zinc-200 relative transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>أتابعهم</span>
+                <span class="tab-indicator hidden absolute bottom-0 right-2 left-2 h-[3px] rounded-full bg-[#d8ff3e]"></span>
+            </button>
+
+            <button onclick="switchTab('trending')" id="tab-trending" class="feed-tab pb-2.5 px-2 flex items-center gap-1.5 text-sm font-bold text-zinc-400 hover:text-zinc-200 relative transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+                </svg>
+                <span>ترند</span>
+                <span class="tab-indicator hidden absolute bottom-0 right-2 left-2 h-[3px] rounded-full bg-[#d8ff3e]"></span>
+            </button>
+
+            <button onclick="switchTab('latest')" id="tab-latest" class="feed-tab pb-2.5 px-2 flex items-center gap-1.5 text-sm font-bold text-zinc-400 hover:text-zinc-200 relative transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <span>الأحدث</span>
+                <span class="tab-indicator hidden absolute bottom-0 right-2 left-2 h-[3px] rounded-full bg-[#d8ff3e]"></span>
+            </button>
+        </nav>
+
+        <section class="mt-3.5 px-4 flex gap-3 overflow-x-auto no-scrollbar">
+            <div class="min-w-[84%] bg-gradient-to-l from-[#1a1f16] via-[#16181a] to-[#16161b] rounded-2xl p-3.5 glow-lime-card flex items-center justify-between gap-2.5 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[#111312] border border-[#f5b942]/30 flex items-center justify-center relative shrink-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#d8ff3e] absolute top-1.5 right-1.5 shadow-[0_0_6px_#d8ff3e]"></span>
+                        <svg class="w-7 h-7 text-[#f5b942]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-[15px] font-bold text-white">صندوق اليوم</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-[#d8ff3e]/15 text-[#d8ff3e] text-[10px] font-bold border border-[#d8ff3e]/25">+3 نقطة</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">افتحه وخذ 3 نقطة</p>
+                    </div>
+                </div>
+
+                <button id="openChestBtn" onclick="openDailyChest()" class="px-4 py-2 rounded-full bg-[#d8ff3e] text-[#0c0c0e] text-xs font-black glow-lime hover:brightness-105 active:scale-95 transition shrink-0">
+                    افتح
+                </button>
+            </div>
+
+            <div onclick="showToast('سؤال ساسك اليوم: بيتزا خطيرة ولا برجر؟')" class="min-w-[46%] bg-[#16161b] border border-white/[0.08] rounded-2xl p-3.5 flex flex-col justify-between shrink-0 cursor-pointer active:scale-95 transition">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#d8ff3e]"></span>
+                    <span class="text-xs font-bold text-[#d8ff3e]">سؤال ساسك</span>
+                </div>
+                <p class="text-sm font-bold text-white mt-2">بيتزا خطيرة... 🍕</p>
+            </div>
+        </section>
+
+        <main id="feedContainer" class="px-4 mt-4 space-y-3.5"></main>
+        </div><!-- /homeView -->
+
+        <!-- PROFILE VIEW CONTAINER -->
+        <div id="profileView" class="hidden profile-glow-bg min-h-[calc(100vh-56px)] px-4 pt-3 pb-6 animate-fade-up">
+            <div class="flex items-center justify-between gap-3">
+                <div class="relative shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#f472b6] absolute -top-1 right-1 shadow-[0_0_8px_#f472b6]"></span>
+                    <span class="w-1 h-1 rounded-full bg-white/80 absolute top-2 -left-1.5"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#c084fc] absolute bottom-3 -left-2 shadow-[0_0_8px_#c084fc]"></span>
+
+                    <div class="w-[88px] h-[88px] rounded-full p-[3px] bg-gradient-to-tr from-zinc-700/70 via-zinc-500/40 to-white/20 shadow-xl">
+                        <div class="w-full h-full rounded-full bg-[#131318] flex items-center justify-center overflow-hidden border border-black/40">
+                            <svg class="w-16 h-16 mt-1.5" viewBox="0 0 36 36" fill="none">
+                                <circle cx="18" cy="14" r="6.5" fill="url(#mascotGrad1)"/>
+                                <rect x="11.5" y="12.2" width="13" height="3.6" rx="1.8" fill="#0c0c0e"/>
+                                <circle cx="15.3" cy="14" r="1.2" fill="#fff"/>
+                                <circle cx="20.7" cy="14" r="1.2" fill="#fff"/>
+                                <path d="M9 28c0-4.8 4-7.5 9-7.5s9 2.7 9 7.5" fill="url(#mascotGrad1)"/>
+                                <rect x="17" y="4.5" width="2" height="4" rx="1" fill="#f472b6"/>
+                                <circle cx="18" cy="4" r="2" fill="#f472b6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <button onclick="showToast('تغيير الصورة الشخصية')" class="w-7 h-7 rounded-full bg-white text-[#0c0c0e] font-black text-lg flex items-center justify-center border-2 border-[#0c0c0e] shadow-md absolute bottom-0 left-0 active:scale-95 transition leading-none">+</button>
+                </div>
+
+                <div class="flex items-center gap-2 flex-1 justify-end flex-wrap sm:flex-nowrap">
+                    <button onclick="showToast('تعديل الصفحة قريباً')" class="px-4 py-2 rounded-full bg-[#1b1a20] border border-white/10 text-white text-xs font-bold hover:bg-zinc-800 active:scale-95 transition whitespace-nowrap">
+                        عدّل صفحتي
+                    </button>
+                    <button onclick="copyProfileLink()" class="px-3.5 py-2 rounded-full bg-[#1b1a20] border border-white/10 text-white text-xs font-bold flex items-center gap-1.5 hover:bg-zinc-800 active:scale-95 transition whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        <span>شارك</span>
+                    </button>
+                    <button onclick="switchMainView('settings')" class="w-9 h-9 rounded-full bg-[#1b1a20] border border-white/10 text-zinc-200 flex items-center justify-center hover:bg-zinc-800 active:scale-95 transition shrink-0" title="الإعدادات">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-3.5 flex items-center gap-2">
+                <span id="profileDisplayName" class="text-xl font-black text-white leading-none">.</span>
+                <span class="w-2 h-2 rounded-sm bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.65)]"></span>
+            </div>
+
+            <div class="mt-2.5 flex items-center gap-2 flex-wrap">
+                <button onclick="copyHandle()" class="flex items-center gap-1.5 text-zinc-300 text-xs font-bold hover:text-white transition" dir="ltr">
+                    <span>@n44</span>
+                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                </button>
+
+                <button onclick="showToast('حالة الظهور: مخفي')" class="px-3 py-1 rounded-full bg-[#1a1920] border border-white/10 text-zinc-300 text-[11px] font-bold flex items-center gap-1.5 hover:text-white transition">
+                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                    </svg>
+                    <span>مخفي ⌄</span>
+                </button>
+
+                <button id="moodBtn" onclick="showToast('تحديث المزاج قريباً')" class="px-3 py-1 rounded-full bg-[#1a1920]/70 border border-dashed border-white/25 text-zinc-300 text-[11px] font-bold hover:border-[#f472b6] hover:text-white transition">
+                    + مزاجك؟
+                </button>
+            </div>
+
+            <div class="mt-3">
+                <button id="profileBioText" onclick="showToast('تعديل النبذة قريباً')" class="text-[13px] text-zinc-300 underline decoration-zinc-500/70 underline-offset-4 hover:text-white transition text-right">
+                    أضف نبذة تعرّف الناس بك
+                </button>
+            </div>
+
+            <div class="mt-3 flex items-center gap-4 text-[12px] text-zinc-400 flex-wrap">
+                <button onclick="showToast('إضافة روابط حساباتك قريباً')" class="text-zinc-300 font-medium hover:text-white transition">+ أضف روابط حساباتك</button>
+                <span class="flex items-center gap-1">3</span>
+                <span class="flex items-center gap-1">ديسمبر 2026</span>
+            </div>
+
+            <div class="mt-3.5 flex items-center gap-3.5 text-[12px] text-zinc-400 flex-wrap">
+                <span><strong class="text-white font-bold">3</strong> متابعون</span>
+                <span><strong class="text-white font-bold">0</strong> إعجابات</span>
+                <span><strong class="text-white font-bold">0</strong> ضحكات</span>
+                <span><strong class="text-white font-bold">5</strong> يتابع</span>
+                <span class="flex items-center gap-1"><strong class="text-white font-bold">-</strong> ⭐ التقييم</span>
+            </div>
+
+            <div class="mt-4 bg-[#16161b] rounded-2xl p-3.5 glow-gold flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-[15px] font-black text-[#f5b942]">نبلاء ساسك</h3>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">اختر رتبتك وموكبك</p>
+                </div>
+                <button onclick="showToast('الكراج: اختر رتبتك وموكبك قريباً 👑')" class="px-4 py-1.5 rounded-full bg-[#1e1b13] border border-[#f5b942]/60 text-[#f5b942] text-xs font-bold hover:bg-[#f5b942]/10 active:scale-95 transition shrink-0">
+                    الكراج ◂
+                </button>
+            </div>
+
+            <div id="plusPromoCard" class="mt-3 bg-[#161816] rounded-2xl p-3.5 glow-lime-card flex items-center justify-between gap-2.5 transition-all duration-300 overflow-hidden">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#d8ff3e] text-[#0c0c0e] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(216,255,62,0.45)]">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5 16L3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm14 3H5v-2h14v2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-[13px] font-black text-white leading-tight">شوف صفحتك بستايل بلس</h3>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">معاينة فورية لشارتك وألوانك الجديدة</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="togglePlusPreview()" class="px-3.5 py-1.5 rounded-full bg-[#d8ff3e] text-[#0c0c0e] text-xs font-black glow-lime active:scale-95 transition">جرّبها</button>
+                    <button onclick="document.getElementById('plusPromoCard').remove()" class="w-6 h-6 rounded-full text-zinc-500 hover:text-white flex items-center justify-center text-base leading-none">×</button>
+                </div>
+            </div>
+
+            <div class="mt-3.5 bg-[#16161b] border border-white/[0.07] rounded-3xl p-4">
+                <div class="flex justify-start">
+                    <button onclick="insertRandomQuestion()" class="px-3 py-1.5 rounded-full bg-[#22222a] border border-white/10 text-zinc-200 text-[11px] font-bold hover:text-white active:scale-95 transition">
+                        💡 مو عارف وش تسأل؟
+                    </button>
+                </div>
+                <textarea id="profileAskInput" rows="3" placeholder="أرسل لـ . رسالة مجهولة..." class="w-full bg-transparent text-white placeholder-zinc-500 text-sm mt-3 focus:outline-none resize-none"></textarea>
+                <div class="flex justify-end mb-3">
+                    <button onclick="submitProfileAsk()" class="px-4 py-1.5 rounded-full bg-[#d8ff3e] text-[#0c0c0e] text-xs font-black glow-lime active:scale-95 transition">إرسال</button>
+                </div>
+                <div class="bg-[#0e0e12] border border-white/[0.06] rounded-2xl p-1 grid grid-cols-3 gap-1">
+                    <button onclick="setAskMode(this, 'مجهولة')" class="ask-mode-btn py-2 rounded-xl bg-[#22222a] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">مجهولة</button>
+                    <button onclick="setAskMode(this, 'باسمي')" class="ask-mode-btn py-2 rounded-xl text-zinc-400 hover:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">باسمي</button>
+                    <button onclick="setAskMode(this, 'له بس')" class="ask-mode-btn py-2 rounded-xl text-zinc-400 hover:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">له بس</button>
+                </div>
+            </div>
+        </div><!-- /profileView -->
+
+        <!-- SETTINGS VIEW CONTAINER -->
+        <div id="settingsView" class="hidden min-h-[calc(100vh-56px)] px-4 pt-3 pb-10 animate-fade-up relative">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-baseline gap-1">
+                    <h1 class="text-[28px] font-black text-white tracking-tight leading-none">الإعدادات</h1>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#e5ff4f] inline-block shadow-[0_0_8px_#e5ff4f]"></span>
+                </div>
+                <button onclick="switchMainView('profile')" class="w-9 h-9 rounded-full bg-[#1b1a20] border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center active:scale-95 transition" title="رجوع للبروفايل">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="bg-[#16161b] border border-white/[0.07] rounded-3xl p-4">
+                <div class="flex items-center justify-end gap-3">
+                    <div class="text-left">
+                        <div id="settingsDisplayName" class="text-base font-black text-white leading-tight">.</div>
+                        <div class="text-xs text-zinc-400 font-medium mt-0.5" dir="ltr">sask.gg/n44</div>
+                        <div id="settingsVerifiedBadge" class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-[#d4f53c]/10 border border-[#d4f53c]/30 text-[#d4f53c] text-[10px] font-bold">
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span id="settingsVerifiedText">موثّق</span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-[#131318] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                        <svg class="w-9 h-9 mt-1" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="14" r="6.5" fill="url(#mascotGrad1)"/>
+                            <rect x="11.5" y="12.2" width="13" height="3.6" rx="1.8" fill="#0c0c0e"/>
+                            <circle cx="15.3" cy="14" r="1.2" fill="#fff"/>
+                            <circle cx="20.7" cy="14" r="1.2" fill="#fff"/>
+                            <path d="M9 28c0-4.8 4-7.5 9-7.5s9 2.7 9 7.5" fill="url(#mascotGrad1)"/>
+                            <rect x="17" y="4.5" width="2" height="4" rx="1" fill="#f472b6"/>
+                            <circle cx="18" cy="4" r="2" fill="#f472b6"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section mt-5">
+                <button onclick="openSettingsDetail('منطقة الخطر', 'يمكنك من هنا تسجيل الخروج من حسابك والعودة إلى شاشة التحقق.')" class="settings-item w-full bg-[#16161b] border border-red-500/25 rounded-3xl p-3.5 flex items-center justify-between gap-3 hover:bg-red-500/5 active:scale-[0.99] transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-bold text-red-500 leading-tight">منطقة الخطر</div>
+                            <div class="text-[11px] text-zinc-400 mt-0.5">الخروج وحذف الحساب</div>
+                        </div>
+                    </div>
+                </button>
+                <button onclick="logoutSask()" class="settings-item mt-2.5 w-full py-3 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-black hover:bg-red-500/15 active:scale-[0.99] transition flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>تسجيل الخروج</span>
+                </button>
+            </div>
+
+            <div class="text-center mt-6 text-[11px] text-zinc-500 font-medium" dir="ltr">
+                sask v50.4 · app 33
+            </div>
+        </div><!-- /settingsView -->
+
+        <!-- Bottom Nav -->
+        <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[406px] z-40">
+            <nav class="glass-bottom-nav rounded-[28px] px-2 h-[66px] flex items-center justify-around">
+                <button id="navHomeBtn" onclick="setBottomNav(this, 'الرئيسية'); switchMainView('home')" class="bottom-nav-item flex flex-col items-center justify-center w-14 text-[#d8ff3e] transition">
+                    <div class="nav-icon-wrap w-8 h-7 rounded-xl bg-[#d8ff3e] text-[#0c0c0e] flex items-center justify-center shadow-[0_0_12px_rgba(216,255,62,0.45)]">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] font-bold mt-0.5">الرئيسية</span>
+                </button>
+
+                <button onclick="setBottomNav(this, 'الوارد')" class="bottom-nav-item flex flex-col items-center justify-center w-14 text-zinc-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                    </svg>
+                    <span class="text-[10px] font-medium mt-1">الوارد</span>
+                </button>
+
+                <button id="navPlusBtn" onclick="showToast('نشر منشور جديد قريباً')" class="w-12 h-11 rounded-2xl bg-[#d8ff3e] text-[#0c0c0e] flex items-center justify-center glow-lime hover:brightness-105 active:scale-90 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m7-7H5"/>
+                    </svg>
+                </button>
+
+                <button onclick="setBottomNav(this, 'الغرف')" class="bottom-nav-item flex flex-col items-center justify-center w-14 text-zinc-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    <span class="text-[10px] font-medium mt-1">الغرف</span>
+                </button>
+
+                <button id="navProfileBtn" onclick="setBottomNav(this, 'حسابي'); switchMainView('profile')" class="bottom-nav-item flex flex-col items-center justify-center w-14 text-zinc-400 hover:text-white transition">
+                    <div class="nav-icon-wrap w-5 h-5 rounded-full overflow-hidden flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="14" r="6" fill="url(#mascotGrad1)"/>
+                            <rect x="12" y="12.5" width="12" height="3.2" rx="1.6" fill="#0c0c0e"/>
+                            <path d="M10 27c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="url(#mascotGrad1)"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] font-medium mt-1">حسابي</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Story Modal -->
+        <div id="storyModal" class="fixed inset-0 z-50 bg-black/95 hidden flex items-center justify-center p-4">
+            <div class="w-full max-w-[390px] h-[75vh] rounded-3xl bg-[#16161b] border border-white/10 p-5 flex flex-col justify-between relative overflow-hidden animate-fade-up">
+                <div class="flex items-center justify-between z-10">
+                    <div class="flex items-center gap-2.5">
+                        <span id="storyColorDot" class="w-3 h-3 rounded-full bg-pink-500"></span>
+                        <span id="storyUser" class="font-bold text-white text-sm">@1</span>
+                        <span class="text-[11px] text-zinc-400">منذ قليل</span>
+                    </div>
+                    <button onclick="closeModal('storyModal')" class="w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">×</button>
+                </div>
+                <div class="text-center z-10 px-4">
+                    <p id="storyCaption" class="text-xl font-bold text-white leading-relaxed"></p>
+                </div>
+                <div class="z-10">
+                    <input type="text" placeholder="أرسل رداً على القصة..." class="w-full bg-black/40 border border-white/15 rounded-full px-4 py-2.5 text-xs text-white placeholder-zinc-400 focus:outline-none">
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Detail Modal -->
+        <div id="settingsDetailModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4">
+            <div class="w-full max-w-[400px] bg-[#16161b] border border-white/10 rounded-3xl p-5 animate-fade-up">
+                <div class="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                    <h3 id="settingsDetailTitle" class="font-bold text-white text-base">الإعدادات</h3>
+                    <button onclick="closeModal('settingsDetailModal')" class="text-zinc-400 hover:text-white text-xl leading-none">×</button>
+                </div>
+                <p id="settingsDetailDesc" class="text-sm text-zinc-300 leading-relaxed py-5"></p>
+                <button onclick="closeModal('settingsDetailModal')" class="w-full py-2.5 rounded-full bg-[#e5ff4f] text-[#0c0c0e] font-black text-xs glow-lime transition">حسناً</button>
+            </div>
+        </div>
+
+        <!-- Toast Feedback -->
+        <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#1e1e26] border border-[#d8ff3e]/40 text-white px-4 py-2 rounded-full text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
+            <span id="toastText">تم</span>
+        </div>
+
+    </div>
+
+    <script>
+        // ===========================
+        // SUPABASE REAL AUTH CONFIG
+        // ===========================
+        const SUPABASE_URL = 'https://aawyndgkpzigymanwhyu.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_zFPFCsfIq4Sic6vHOf3phg_eSR-DrJJ';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        let points = 12;
+        let chestOpened = false;
+        let currentTab = 'forYou';
+
+        const postsData = [
+            {
+                id: 1,
+                tab: ['forYou', 'trending'],
+                isTrending: true,
+                rank: '#3',
+                name: 'ندى',
+                handle: '@nen',
+                time: '58 د',
+                avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80',
+                body: 'أحلا يوزرات شفتها بتطبيق ساسك ☝🏻',
+                mentions: ['@vv', '@rr', '@roo', '@sul', '@toot', '@ks', '@rrr'],
+                likes: 184,
+                liked: false,
+                following: false
+            },
+            {
+                id: 2,
+                tab: ['forYou', 'following', 'latest'],
+                isTrending: false,
+                rank: null,
+                name: 'فيصل',
+                handle: '@7',
+                time: '12 د',
+                avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80',
+                body: 'الواجهة الجديدة لتطبيق ساسك خيالية والله، التصميم الداكن مع الأصفر الفاقع يفتح النفس 🔥✨',
+                mentions: [],
+                likes: 62,
+                liked: true,
+                following: true
+            },
+            {
+                id: 3,
+                tab: ['forYou', 'trending', 'latest'],
+                isTrending: true,
+                rank: '#7',
+                name: 'سارة',
+                handle: '@sara',
+                time: '2 س',
+                avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80',
+                body: 'عطوني أحلى قهوة مختصة بالرياض أو جدة جربتوها هالأسبوع؟ ☕️',
+                mentions: [],
+                likes: 95,
+                liked: false,
+                following: false
+            }
+        ];
+
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            const filtered = postsData.filter(p => p.tab.includes(currentTab));
+
+            container.innerHTML = filtered.map(post => `
+                <article class="bg-[#16161b] border ${post.isTrending ? 'border-[#f5b942]/30' : 'border-white/[0.06]'} rounded-3xl overflow-hidden animate-fade-up">
+                    ${post.isTrending ? `
+                        <div class="px-4 py-2.5 bg-gradient-to-l from-[#2a1f14] to-[#1a1618] border-b border-[#f5b942]/15 flex items-center justify-between">
+                            <div class="flex items-center gap-1.5 text-[#f59e0b] text-xs font-extrabold">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.5 2c.5 3.5-2 5.5-2 8.5 0 1.7 1.3 3 3 3 1.3 0 2.4-.8 2.8-2 1.2 1.4 1.7 3.2 1.7 4.9 0 3.4-2.8 6.1-6.5 6.1S5 19.8 5 16.4c0-3.2 2-6.1 4.4-8.3-.1 1.4.4 2.7 1.4 3.4C10.2 8.5 11.4 4.8 12.5 2z"/>
+                                </svg>
+                                <span>ترند</span>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#3a2a19] border border-[#f5b942]/40 text-[#f5b942] text-[11px] font-black">${post.rank}</span>
+                        </div>
+                    ` : ''}
+
+                    <div class="p-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <img src="${post.avatar}" onerror="this.src='https://placehold.co/100x100/27272f/ffffff?text=${post.name.charAt(0)}'" alt="${post.name}" class="w-10 h-10 rounded-full object-cover border border-white/10">
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-sm font-bold text-white">${post.name}</span>
+                                        <span class="text-xs text-zinc-400 font-medium" dir="ltr">${post.handle}</span>
+                                        <span class="text-[11px] text-zinc-500">• ${post.time}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="toggleFollow(${post.id})" class="px-3.5 py-1 rounded-full text-xs font-extrabold transition active:scale-95 ${post.following ? 'bg-zinc-800 text-zinc-200 border border-white/10' : 'bg-[#d8ff3e] text-[#0c0c0e] glow-lime'}">
+                                ${post.following ? 'متابع' : '+ تابع'}
+                            </button>
+                        </div>
+
+                        <p class="text-[15px] text-white font-medium mt-3 leading-relaxed">${post.body}</p>
+
+                        ${post.mentions.length > 0 ? `
+                            <div class="mt-2.5 flex flex-col items-end gap-0.5 pl-1" dir="ltr">
+                                ${post.mentions.map(m => `
+                                    <button onclick="showToast('عرض حساب ${m}')" class="text-[#38bdf8] hover:text-[#7dd3fc] text-[15px] font-bold tracking-tight transition">${m}</button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="flex items-center gap-5 mt-4 pt-3 border-t border-white/[0.06] text-zinc-400 text-xs">
+                            <button onclick="toggleLike(${post.id})" class="flex items-center gap-1.5 ${post.liked ? 'text-pink-400' : 'hover:text-white'} transition">
+                                <svg class="w-4 h-4" fill="${post.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                                <span class="font-bold">${post.likes}</span>
+                            </button>
+                            <button onclick="showToast('الردود مفتوحة')" class="flex items-center gap-1.5 hover:text-white transition">رد</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            document.querySelectorAll('.feed-tab').forEach(btn => {
+                btn.classList.remove('text-white');
+                btn.classList.add('text-zinc-400');
+                const ind = btn.querySelector('.tab-indicator');
+                if (ind) ind.classList.add('hidden');
+            });
+            const activeBtn = document.getElementById('tab-' + tabKey);
+            activeBtn.classList.remove('text-zinc-400');
+            activeBtn.classList.add('text-white');
+            const activeInd = activeBtn.querySelector('.tab-indicator');
+            if (activeInd) activeInd.classList.remove('hidden');
+            renderFeed();
+        }
+
+        function toggleFollow(id) {
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
+            post.following = !post.following;
+            renderFeed();
+            showToast(post.following ? `تمت متابعة ${post.handle}` : `تم إلغاء متابعة ${post.handle}`);
+        }
+
+        function toggleLike(id) {
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            renderFeed();
+        }
+
+        function dismissNewYearCard() {
+            const card = document.getElementById('newYearCard');
+            card.style.opacity = '0';
+            card.style.maxHeight = '0px';
+            card.style.marginTop = '0px';
+            setTimeout(() => card.remove(), 300);
+        }
+
+        function openDailyChest() {
+            const btn = document.getElementById('openChestBtn');
+            if (chestOpened) {
+                showToast(`رصيدك الحالي: ${points} نقطة`);
+                return;
+            }
+            chestOpened = true;
+            points += 3;
+            btn.textContent = 'تم الفتح';
+            btn.className = 'px-4 py-2 rounded-full bg-zinc-800 text-zinc-300 text-xs font-bold shrink-0';
+            showToast(`مبروك! حصلت على +3 نقاط (رصيدك: ${points})`);
+        }
+
+        function openStoryModal(user, caption, color) {
+            document.getElementById('storyUser').textContent = user;
+            document.getElementById('storyCaption').textContent = caption;
+            document.getElementById('storyColorDot').style.backgroundColor = color;
+            openModal('storyModal');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function setBottomNav(el, name) {
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('text-[#d8ff3e]');
+                item.classList.add('text-zinc-400');
+                const wrap = item.querySelector('.nav-icon-wrap');
+                if (wrap) {
+                    wrap.classList.remove('w-8', 'h-7', 'rounded-xl', 'bg-[#d8ff3e]', 'text-[#0c0c0e]', 'shadow-[0_0_12px_rgba(216,255,62,0.45)]');
+                }
+            });
+            el.classList.remove('text-zinc-400');
+            el.classList.add('text-[#d8ff3e]');
+            const activeWrap = el.querySelector('.nav-icon-wrap');
+            if (activeWrap && name === 'الرئيسية') {
+                activeWrap.classList.add('w-8', 'h-7', 'rounded-xl', 'bg-[#d8ff3e]', 'text-[#0c0c0e]', 'shadow-[0_0_12px_rgba(216,255,62,0.45)]');
+            }
+        }
+
+        function switchMainView(view) {
+            const homeView = document.getElementById('homeView');
+            const profileView = document.getElementById('profileView');
+            const settingsView = document.getElementById('settingsView');
+            const navHome = document.getElementById('navHomeBtn');
+            const navProfile = document.getElementById('navProfileBtn');
+            const navPlus = document.getElementById('navPlusBtn');
+
+            homeView.classList.add('hidden');
+            profileView.classList.add('hidden');
+            settingsView.classList.add('hidden');
+
+            if (view === 'settings') {
+                settingsView.classList.remove('hidden');
+                if (navPlus) navPlus.classList.add('hidden');
+                setBottomNav(navProfile, 'حسابي');
+            } else if (view === 'profile') {
+                profileView.classList.remove('hidden');
+                if (navPlus) navPlus.classList.remove('hidden');
+                setBottomNav(navProfile, 'حسابي');
+            } else {
+                homeView.classList.remove('hidden');
+                if (navPlus) navPlus.classList.remove('hidden');
+                setBottomNav(navHome, 'الرئيسية');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openSettingsDetail(title, desc) {
+            document.getElementById('settingsDetailTitle').textContent = title;
+            document.getElementById('settingsDetailDesc').textContent = desc;
+            openModal('settingsDetailModal');
+        }
+
+        function copyHandle() {
+            navigator.clipboard?.writeText('@n44');
+            showToast('تم نسخ @n44');
+        }
+
+        function copyProfileLink() {
+            navigator.clipboard?.writeText(window.location.href);
+            showToast('تم نسخ رابط صفحتك');
+        }
+
+        let plusPreviewOn = false;
+        function togglePlusPreview() {
+            plusPreviewOn = !plusPreviewOn;
+            const pv = document.getElementById('profileView');
+            if (plusPreviewOn) {
+                pv.classList.remove('profile-glow-bg');
+                pv.classList.add('plus-preview-active');
+                showToast('تم تفعيل معاينة ستايل بلس ✨');
+            } else {
+                pv.classList.remove('plus-preview-active');
+                pv.classList.add('profile-glow-bg');
+                showToast('تم الرجوع للستايل العادي');
+            }
+        }
+
+        const randomQuestions = [
+            'وش أكثر شي يضحكك دايم؟',
+            'لو عندك مليون ريال الحين، وش أول شي بتسويه؟',
+            'قهوة حارة ولا باردة؟',
+            'آخر أغنية علقت في راسك؟'
+        ];
+        function insertRandomQuestion() {
+            const q = randomQuestions[Math.floor(Math.random() * randomQuestions.length)];
+            document.getElementById('profileAskInput').value = q;
+        }
+
+        let currentAskMode = 'مجهولة';
+        function setAskMode(el, mode) {
+            currentAskMode = mode;
+            document.querySelectorAll('.ask-mode-btn').forEach(btn => {
+                btn.classList.remove('bg-[#22222a]', 'text-white');
+                btn.classList.add('text-zinc-400');
+            });
+            el.classList.remove('text-zinc-400');
+            el.classList.add('bg-[#22222a]', 'text-white');
+        }
+
+        function submitProfileAsk() {
+            const input = document.getElementById('profileAskInput');
+            if (!input.value.trim()) {
+                showToast('اكتب رسالتك أولاً');
+                return;
+            }
+            input.value = '';
+            showToast(`تم إرسال الرسالة (${currentAskMode}) بنجاح ✓`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2400);
+        }
+
+        // Initial render
+        renderFeed();
+
+        // ===========================
+        // REAL SUPABASE AUTH LOGIC
+        // ===========================
+        function applySessionUI(session) {
+            const gate = document.getElementById('authGate');
+            const verifiedText = document.getElementById('settingsVerifiedText');
+            const profileName = document.getElementById('profileDisplayName');
+            const settingsName = document.getElementById('settingsDisplayName');
+
+            if (session && session.user) {
+                const user = session.user;
+                const provider = user.app_metadata?.provider || 'discord';
+                const displayName = user.user_metadata?.full_name || user.user_metadata?.name || user.email || '.';
+
+                gate.classList.add('hidden');
+                if (verifiedText) verifiedText.textContent = `موثّق عبر ${provider}`;
+                if (profileName) profileName.textContent = displayName;
+                if (settingsName) settingsName.textContent = displayName;
+            } else {
+                gate.classList.remove('hidden');
+            }
+        }
+
+        async function checkAuthSession() {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            applySessionUI(session);
+        }
+
+        async function startAuth(provider) {
+            const modal = document.getElementById('authLoadingModal');
+            const text = document.getElementById('authLoadingText');
+            text.textContent = `جاري التحويل إلى ${provider}...`;
+            modal.classList.remove('hidden');
+
+            const { error } = await supabaseClient.auth.signInWithOAuth({
+                provider: provider,
+                options: {
+                    redirectTo: window.location.href
+                }
+            });
+
+            if (error) {
+                modal.classList.add('hidden');
+                showToast('خطأ: ' + error.message);
+            }
+        }
+
+        async function logoutSask() {
+            await supabaseClient.auth.signOut();
+            applySessionUI(null);
+            showToast('تم تسجيل الخروج بنجاح');
+        }
+
+        // Listen for auth state changes (after OAuth redirect)
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+            applySessionUI(session);
+        });
+
+        checkAuthSession();
+    </script>
+</body>
+</html>
